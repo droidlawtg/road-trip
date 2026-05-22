@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orange City → Sunnyside · Road Trip 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --sand: #E8DFCC;
+    --bark: #8C6D3F;
+    --pine: #2C4A35;
+    --pine-light: #3D6B4A;
+    --sky: #4A7FA5;
+    --rust: #B5451B;
+    --rust-light: #D4622E;
+    --charcoal: #2A2520;
+    --warm-gray: #7A7268;
+    --light-gray: #C8BFB0;
+    --white: #FDFAF5;
+    --card-bg: #FDFAF5;
+    --border: rgba(140, 109, 63, 0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: var(--pine);
+    color: var(--white);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 80px
+    );
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(253,250,245,0.55);
+    margin-bottom: 0.75rem;
+  }
+  .header-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  .header-title .arrow {
+    color: var(--rust-light);
+    font-style: italic;
+    font-weight: 500;
+    margin: 0 0.15em;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(253,250,245,0.6);
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+    position: relative;
+  }
+  .stat {
+    padding: 0 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(253,250,245,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ─── MAIN ─── */
+  .main { max-width: 720px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+  /* ─── TABS ─── */
+  .tab-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.75rem;
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 5px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--warm-gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: var(--white);
+    color: var(--pine);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+
+  /* ─── ROUTE BANNER ─── */
+  .route-banner {
+    background: var(--sand);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 1.25rem;
+    font-size: 12.5px;
+    color: var(--warm-gray);
+    line-height: 1.6;
+    border-left: 3px solid var(--bark);
+  }
+  .route-banner strong { color: var(--charcoal); font-weight: 500; }
+
+  /* ─── SECTION ─── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── DAY CARD ─── */
+  .day-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .day-card:hover { box-shadow: 0 2px 12px rgba(44,36,32,0.07); }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .day-num {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    background: var(--pine);
+    border-radius: 6px;
+    padding: 3px 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .day-title {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--charcoal);
+    flex: 1;
+  }
+  .day-dist {
+    font-size: 11px;
+    color: var(--warm-gray);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .day-chevron {
+    color: var(--light-gray);
+    font-size: 18px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .day-card.open .day-chevron { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    padding: 0 18px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .day-card.open .day-body { display: block; }
+
+  /* ─── STOPS ─── */
+  .stop {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stop:last-of-type { border-bottom: none; }
+
+  .stop-dot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+  .stop-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .stop-dot.park   { background: var(--pine-light); }
+  .stop-dot.land   { background: var(--sky); }
+  .stop-dot.city   { background: var(--light-gray); }
+  .stop-dot.home   { background: var(--rust); }
+
+  .stop-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+  }
+  .stop-desc {
+    font-size: 12.5px;
+    color: var(--warm-gray);
+    line-height: 1.55;
+  }
+
+  /* ─── HOTEL BOX ─── */
+  .hotel-box {
+    margin-top: 14px;
+    background: var(--sand);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .hotel-label {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--bark);
+    margin-bottom: 5px;
+  }
+  .hotel-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+  .hotel-detail {
+    font-size: 12px;
+    color: var(--warm-gray);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  /* ─── BADGE ─── */
+  .badge-new {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    background: #E6F1E9;
+    color: var(--pine);
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin-left: 7px;
+    vertical-align: middle;
+  }
+  .badge-key {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    background: #FDF0E8;
+    color: var(--rust);
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin-left: 7px;
+    vertical-align: middle;
+  }
+
+  /* ─── DONE CARD ─── */
+  .done-card {
+    background: linear-gradient(135deg, var(--pine) 0%, var(--pine-light) 100%);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .done-card .done-hed {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .done-card .done-sub {
+    font-size: 13px;
+    color: rgba(253,250,245,0.65);
+    line-height: 1.55;
+  }
+
+  /* ─── LEGEND ─── */
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--warm-gray);
+  }
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── PRIORITY TIPS ─── */
+  .tips-section { margin-top: 2.5rem; }
+  .tips-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .tip-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tip-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tip-text strong {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .tip-text span {
+    font-size: 12px;
+    color: var(--warm-gray);
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 11.5px;
+    color: var(--light-gray);
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 480px) {
+    .stat { padding: 0 1.2rem; }
+    .stat-val { font-size: 1.3rem; }
+    .day-dist { display: none; }
+    .tab-btn { font-size: 12px; padding: 9px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <p class="header-eyebrow">Road Trip 2026</p>
+  <h1 class="header-title">
+    Orange City <span class="arrow">→</span> Sunnyside
+  </h1>
+  <p class="header-sub">Iowa to Washington · Round trip · 11 days</p>
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-val">11</span>
+      <span class="stat-label">Days</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">~3,300</span>
+      <span class="stat-label">Total miles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">6</span>
+      <span class="stat-label">Nat'l parks</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">10</span>
+      <span class="stat-label">Nights</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showTab('go', this)">⬆ Outbound · Days 1–5</button>
+    <button class="tab-btn" onclick="showTab('ret', this)">⬇ Return · Days 6–11</button>
+  </div>
+
+  <!-- ══════════════ OUTBOUND ══════════════ -->
+  <div id="go" class="section active">
+
+    <div class="route-banner">
+      <strong>Outbound route:</strong> Orange City → Badlands → Mt. Rushmore → Devils Tower → Missoula → Glacier National Park → Bozeman (lunch) → Sunnyside
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#3D6B4A"></div>National park</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4A7FA5"></div>Landmark</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#C8BFB0"></div>City / stop</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#B5451B"></div>Start / end</div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-card" id="day1">
+      <div class="day-header" onclick="toggleDay('day1')">
+        <span class="day-num">Day 1</span>
+        <span class="day-title">Orange City → Rapid City</span>
+        <span class="day-dist">~420 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot home"></div></div>
+          <div><div class="stop-name">Orange City, IA</div><div class="stop-desc">Start of the journey — head west on I-90.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Mitchell, SD</div><div class="stop-desc">Lunch stop. Snap a photo of the Corn Palace if you haven't seen it.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Badlands National Park</div><div class="stop-desc">Late afternoon light is spectacular here. Walk the Door, Window & Notch trails. Bison are common along the road.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Night 1</div>
+          <div class="hotel-name">Hotel Alex Johnson</div>
+          <div class="hotel-detail">Rapid City, SD · Historic 1928 landmark hotel in downtown</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card" id="day2">
+      <div class="day-header" onclick="toggleDay('day2')">
+        <span class="day-num">Day 2</span>
+        <span class="day-title">Black Hills & Devils Tower</span>
+        <span class="day-dist">~170 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot land"></div></div>
+          <div><div class="stop-name">Mt. Rushmore</div><div class="stop-desc">Morning visit before the crowds arrive. The Avenue of Flags is best in early light.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot land"></div></div>
+          <div><div class="stop-name">Crazy Horse Memorial</div><div class="stop-desc">Just down the road — the ongoing carving project is remarkable in scale.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Devils Tower, WY</div><div class="stop-desc">America's first national monument. The 1.3-mile Tower Trail loops the base with great views from every angle.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Night 2</div>
+          <div class="hotel-name">Hotel Alex Johnson</div>
+          <div class="hotel-detail">Rapid City, SD · 2nd night (short driving day)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card" id="day3">
+      <div class="day-header" onclick="toggleDay('day3')">
+        <span class="day-num">Day 3</span>
+        <span class="day-title">Wyoming → Missoula</span>
+        <span class="day-dist">~480 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Billings, MT</div><div class="stop-desc">Fuel and lunch. Quick stretch along the Rimrocks if time allows.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Missoula, MT</div><div class="stop-desc">Lovely mountain town on the Clark Fork. Stroll the pedestrian bridge and grab dinner downtown.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Night 3</div>
+          <div class="hotel-name">The Wren</div>
+          <div class="hotel-detail">Missoula, MT · Boutique hotel in the heart of downtown</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-card" id="day4">
+      <div class="day-header" onclick="toggleDay('day4')">
+        <span class="day-num">Day 4</span>
+        <span class="day-title">Glacier National Park</span>
+        <span class="day-dist">Full day</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Going-to-the-Sun Road</div><div class="stop-desc">One of the most scenic drives in North America. Logan Pass at the summit has excellent short hikes — Hidden Lake Overlook is unmissable.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Lake McDonald</div><div class="stop-desc">The kaleidoscope-pebble shoreline and the historic lodge are worth time on the west side.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Night 4 <span style="color:var(--rust);font-size:10px;font-weight:500;">⚠ Book ASAP</span></div>
+          <div class="hotel-name">Lake McDonald Lodge</div>
+          <div class="hotel-detail">Glacier NP · Historic 1913 lodge inside the park — books 12+ months out</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card" id="day5">
+      <div class="day-header" onclick="toggleDay('day5')">
+        <span class="day-num">Day 5</span>
+        <span class="day-title">Glacier → Sunnyside</span>
+        <span class="day-dist">~320 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Bozeman, MT</div><div class="stop-desc">Lunch stop. Charming mountain town — grab food on Main Street.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Spokane, WA</div><div class="stop-desc">Quick stretch before the final push south on US-395.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot home"></div></div>
+          <div><div class="stop-name">Sunnyside, WA</div><div class="stop-desc">Arrival. You've earned a cold drink.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /outbound -->
+
+  <!-- ══════════════ RETURN ══════════════ -->
+  <div id="ret" class="section">
+
+    <div class="route-banner">
+      <strong>Return route:</strong> Sunnyside → Oregon coast → Redwood National Park → Crater Lake → Boise → Yellowstone (2 nights) → Grand Teton → Jackson → Orange City
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#3D6B4A"></div>National park</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4A7FA5"></div>Landmark</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#C8BFB0"></div>City / stop</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#B5451B"></div>Start / end</div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-card" id="day6">
+      <div class="day-header" onclick="toggleDay('day6')">
+        <span class="day-num">Day 6</span>
+        <span class="day-title">Sunnyside → Oregon Coast</span>
+        <span class="day-dist">~320 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot home"></div></div>
+          <div><div class="stop-name">Sunnyside, WA</div><div class="stop-desc">Head southwest toward Portland, then drop down the Oregon coast.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot land"></div></div>
+          <div><div class="stop-name">Columbia River Gorge</div><div class="stop-desc">Historic Highway 30 hugs the gorge with waterfalls at every bend — Multnomah Falls is the showstopper.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Cannon Beach, OR</div><div class="stop-desc">Haystack Rock at sunset is iconic. Great seafood on the main strip.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Night 6</div>
+          <div class="hotel-name">Stephanie Inn</div>
+          <div class="hotel-detail">Cannon Beach, OR · Upscale oceanfront inn. Surfsand Resort is a reliable alternative.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 7 -->
+    <div class="day-card" id="day7">
+      <div class="day-header" onclick="toggleDay('day7')">
+        <span class="day-num">Day 7</span>
+        <span class="day-title">Oregon Coast → Redwood NP <span class="badge-new">new</span></span>
+        <span class="day-dist">~280 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Oregon Dunes / Bandon</div><div class="stop-desc">The coast south of Coos Bay shifts to dramatic sea stacks and sand dunes — worth a quick stop.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Redwood National & State Parks, CA</div><div class="stop-desc">The giant coast redwoods — tallest trees on Earth. The Avenue of the Giants and Jedediah Smith Redwoods are breathtaking. Prairie Creek has Roosevelt elk wandering the meadows.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Crescent City, CA</div><div class="stop-desc">Gateway to the redwoods. Small harbor town with easy park access.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Night 7</div>
+          <div class="hotel-name">Elk Meadow Cabins</div>
+          <div class="hotel-detail">Orick, CA · Cabins inside the redwood park. Holiday Inn Express Crescent City is the fallback.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 8 -->
+    <div class="day-card" id="day8">
+      <div class="day-header" onclick="toggleDay('day8')">
+        <span class="day-num">Day 8</span>
+        <span class="day-title">Redwoods → Crater Lake</span>
+        <span class="day-dist">~310 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Ashland, OR</div><div class="stop-desc">Cut east on US-199 through the Siskiyou Mountains — gorgeous drive. Ashland has great coffee and lunch options.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Crater Lake National Park</div><div class="stop-desc">The deepest lake in the US — an impossibly blue caldera. Rim Drive circles the lake with overlooks at every turn. Wizard Island is visible from multiple points.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Night 8 <span style="color:var(--rust);font-size:10px;font-weight:500;">⚠ Book ASAP</span></div>
+          <div class="hotel-name">Crater Lake Lodge</div>
+          <div class="hotel-detail">Crater Lake NP · Historic lodge on the rim. Reserve 12+ months out. Mazama Village is the backup.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 9 -->
+    <div class="day-card" id="day9">
+      <div class="day-header" onclick="toggleDay('day9')">
+        <span class="day-num">Day 9</span>
+        <span class="day-title">Crater Lake → Yellowstone</span>
+        <span class="day-dist">~560 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Boise, ID</div><div class="stop-desc">Midpoint fuel and lunch. Boise's Basque Block downtown is a fun quick detour if you have time.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Yellowstone National Park, WY</div><div class="stop-desc">Enter via the west entrance and check in. Evening stroll at Firehole River or the Lower Geyser Basin to shake off the drive.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Nights 9 & 10 <span style="color:var(--rust);font-size:10px;font-weight:500;">⚠ Book ASAP</span></div>
+          <div class="hotel-name">Mammoth Hot Springs Hotel</div>
+          <div class="hotel-detail">Yellowstone NP · Two nights. Book through Xanterra up to 13 months in advance — fills fast.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 10 -->
+    <div class="day-card" id="day10">
+      <div class="day-header" onclick="toggleDay('day10')">
+        <span class="day-num">Day 10</span>
+        <span class="day-title">Full Day in Yellowstone</span>
+        <span class="day-dist">Scenic loop</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Norris Geyser Basin</div><div class="stop-desc">The hottest and most dynamic thermal area in the park. Steamboat Geyser is the world's tallest active geyser.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Old Faithful & Upper Geyser Basin</div><div class="stop-desc">Watch the eruption, then walk the basin — dozens of geysers within a short loop.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Grand Prismatic Spring</div><div class="stop-desc">The iconic rainbow hot spring. The overlook trail gives the aerial view you've seen in every photo.</div></div>
+        </div>
+        <div class="hotel-box">
+          <div class="hotel-label">🏨 Night 10</div>
+          <div class="hotel-name">Mammoth Hot Springs Hotel</div>
+          <div class="hotel-detail">Yellowstone NP · 2nd night</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 11 -->
+    <div class="day-card" id="day11">
+      <div class="day-header" onclick="toggleDay('day11')">
+        <span class="day-num">Day 11</span>
+        <span class="day-title">Grand Teton → Jackson → Home</span>
+        <span class="day-dist">~900 mi</span>
+        <span class="day-chevron">⌄</span>
+      </div>
+      <div class="day-body">
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot park"></div></div>
+          <div><div class="stop-name">Grand Teton National Park</div><div class="stop-desc">Exit Yellowstone via the south entrance — you drive straight into Grand Teton. The Snake River Overlook is one of the great views in the American West.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot city"></div></div>
+          <div><div class="stop-name">Jackson, WY</div><div class="stop-desc">Lunch in one of the West's great mountain towns. Town Square with the elk antler arches is worth 20 minutes.</div></div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot-wrap"><div class="stop-dot home"></div></div>
+          <div><div class="stop-name">Orange City, IA</div><div class="stop-desc">Long push home across Wyoming and South Dakota. Consider breaking in Rapid City or Sioux Falls if you want an easier final day.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Done card -->
+    <div class="done-card">
+      <div class="done-hed">Trip complete 🎉</div>
+      <div class="done-sub">~3,300 total miles · 6 national parks<br>Badlands · Glacier · Redwood · Crater Lake · Yellowstone · Grand Teton</div>
+    </div>
+
+  </div><!-- /return -->
+
+  <!-- ══════════════ BOOKING TIPS ══════════════ -->
+  <div class="tips-section">
+    <h2 class="tips-title">Booking priorities</h2>
+    <div class="tip-card">
+      <div class="tip-icon">🔴</div>
+      <div class="tip-text">
+        <strong>Lake McDonald Lodge · Glacier NP</strong>
+        <span>Books 12+ months out. Reserve through Glacier National Park Lodges the moment dates are set.</span>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔴</div>
+      <div class="tip-text">
+        <strong>Mammoth Hot Springs Hotel · Yellowstone NP</strong>
+        <span>Book through Xanterra up to 13 months in advance. Summer and shoulder seasons fill extremely fast.</span>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔴</div>
+      <div class="tip-text">
+        <strong>Crater Lake Lodge · Crater Lake NP</strong>
+        <span>Historic rim lodge — also books 12+ months out. Mazama Village is the fallback if the lodge is full.</span>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text">
+        <strong>America the Beautiful Annual Pass</strong>
+        <span>$80 covers entrance to Badlands, Devils Tower, Glacier, Redwood, Crater Lake, Yellowstone, and Grand Teton — absolutely worth it for this trip.</span>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text">
+        <strong>Glacier timed entry permits</strong>
+        <span>Going-to-the-Sun Road typically requires a timed entry permit in summer. Check nps.gov/glac well in advance — these open months before the season.</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Orange City, IA → Sunnyside, WA · Road Trip 2026 · Last updated May 2026
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleDay(id) {
+    var card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
